@@ -1,0 +1,8 @@
+{
+  "scope": "复制 Arrow Int32 小端值缓冲和低位优先有效位图，最多 256 行。没有 IPC、FFI 或零拷贝。",
+  "domain": "8 个值、全部 256 种空值位图和不足 32 字节的数据。",
+  "mutant": [
+    "    if n < 0 || n > 256 || bytes.len < n * 4 || (mask.len > 0 && mask.len < (n + 7) / 8) { return false; }",
+    "    if n < 0 || n > 256 || bytes.len <= n * 4 || (mask.len > 0 && mask.len < (n + 7) / 8) { return false; }"
+  ]
+}
